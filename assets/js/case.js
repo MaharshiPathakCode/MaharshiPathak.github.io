@@ -22,6 +22,33 @@ document.querySelectorAll('.pipeline').forEach(root => {
   select(0);
 });
 
+/* ---------- Interactive blueprint ---------- */
+document.querySelectorAll('.bp-fig').forEach(fig => {
+  const parts = fig.querySelectorAll('.bp-part');
+  const legend = fig.parentElement.querySelector('.bp-legend');
+  const info = fig.parentElement.querySelector('.bp-info');
+  const defaultInfo = info ? info.textContent : '';
+  const buttons = legend ? [...legend.querySelectorAll('button')] : [];
+  let current = null;
+
+  function select(name) {
+    current = current === name ? null : name;
+    fig.classList.toggle('focus', !!current);
+    parts.forEach(p => p.classList.toggle('on', p.dataset.part === current));
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.part === current));
+    const btn = buttons.find(b => b.dataset.part === current);
+    if (info) info.textContent = btn ? btn.dataset.desc : defaultInfo;
+  }
+  buttons.forEach(b => b.addEventListener('click', () => select(b.dataset.part)));
+  parts.forEach(p => p.addEventListener('click', () => select(p.dataset.part)));
+
+  // start wire/heat animations when the drawing scrolls into view
+  const io = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { fig.classList.remove('bp-wait'); io.disconnect(); }
+  }, { threshold: 0.35 });
+  io.observe(fig);
+});
+
 /* ---------- Before / after compare ---------- */
 document.querySelectorAll('.compare').forEach(c => {
   const input = c.querySelector('input');

@@ -123,6 +123,83 @@
   </div>
 </div>
 
+<!-- ================= CHIP TO CHASSIS ================= -->
+<section class="section c2c" aria-labelledby="c2c-h">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">Overview</span>
+      <h2 id="c2c-h">From chip to chassis</h2>
+      <p>Four scales, one engineering mindset. Here's where my work sits, from a semiconductor die a few millimetres wide to a complete vehicle.</p>
+    </div>
+    <div class="c2c-grid">
+      <a class="c2c-card reveal" href="work/digital-twin.html">
+        <svg class="c2c-art" viewBox="0 0 200 130" aria-hidden="true">
+          <rect class="l draw" x="60" y="18" width="80" height="80"/>
+          <rect class="l d" x="66" y="24" width="68" height="68"/>
+          <path class="l f" d="M72 34h44M72 42h44M72 50h44M72 58h44M72 66h44M72 74h44M72 82h44"/>
+          <rect class="l hi" x="120" y="78" width="10" height="10"/>
+          <path class="dim" d="M60 110H140M60 106v8M140 106v8"/>
+          <text x="100" y="124">≈ 10 mm</text>
+        </svg>
+        <span class="c2c-scale">01 · Die</span>
+        <h3>Semiconductor die</h3>
+        <p>Where the heat starts. Losses in the silicon set the junction temperature that every reliability calculation depends on.</p>
+        <span class="more">Semiconductor work →</span>
+      </a>
+      <a class="c2c-card reveal" href="work/digital-twin.html" style="--d:.1s">
+        <svg class="c2c-art" viewBox="0 0 200 130" aria-hidden="true">
+          <rect class="l draw" x="25" y="18" width="150" height="76" rx="6"/>
+          <circle class="l" cx="36" cy="29" r="4"/><circle class="l" cx="164" cy="29" r="4"/><circle class="l" cx="36" cy="83" r="4"/><circle class="l" cx="164" cy="83" r="4"/>
+          <rect class="l" x="52" y="38" width="24" height="36" rx="2"/><circle class="l" cx="64" cy="56" r="6"/>
+          <rect class="l hi" x="88" y="38" width="24" height="36" rx="2"/><circle class="l" cx="100" cy="56" r="6"/>
+          <rect class="l" x="124" y="38" width="24" height="36" rx="2"/><circle class="l" cx="136" cy="56" r="6"/>
+          <path class="l f" d="M156 46v8M161 46v8M156 62v8M161 62v8"/>
+          <path class="dim" d="M25 110H175M25 106v8M175 106v8"/>
+          <text x="100" y="124">≈ 10 cm</text>
+        </svg>
+        <span class="c2c-scale">02 · Module</span>
+        <h3>Power module</h3>
+        <p>Wirebonds, solder and DBC substrate: where reliability is won or lost. This was the focus of my M.Eng. thesis.</p>
+        <span class="more">See the blueprint →</span>
+      </a>
+      <a class="c2c-card reveal" href="work/digital-twin.html" style="--d:.2s">
+        <svg class="c2c-art" viewBox="0 0 200 130" aria-hidden="true">
+          <rect class="l draw" x="20" y="14" width="160" height="86" rx="4"/>
+          <rect class="l hi" x="32" y="26" width="28" height="40" rx="2"/>
+          <rect class="l hi" x="68" y="26" width="28" height="40" rx="2"/>
+          <rect class="l hi" x="104" y="26" width="28" height="40" rx="2"/>
+          <rect class="l" x="142" y="26" width="28" height="62" rx="6"/>
+          <path class="l f" d="M150 36v42M156 36v42M162 36v42"/>
+          <path class="l d" d="M8 80H134"/>
+          <path class="l" d="M8 80l6-3v6zM134 80l-6-3v6z"/>
+          <path class="dim" d="M20 112H180M20 108v8M180 108v8"/>
+          <text x="100" y="126">≈ 30 cm</text>
+        </svg>
+        <span class="c2c-scale">03 · Inverter</span>
+        <h3>Traction inverter</h3>
+        <p>System level: a digital twin of the inverter for real-time performance analysis, linking modules to cooling and control.</p>
+        <span class="more">Digital twin case study →</span>
+      </a>
+      <a class="c2c-card reveal" href="?focus=automotive#work" style="--d:.3s">
+        <svg class="c2c-art" viewBox="0 0 200 130" aria-hidden="true">
+          <path class="l draw" d="M10 88H34A13 13 0 0 1 60 88H138A13 13 0 0 1 164 88H190V72L172 64L142 42H80L54 62L16 68Z"/>
+          <path class="l f" d="M84 46H112V62H62ZM118 46H140L160 62H118Z"/>
+          <circle class="l" cx="47" cy="90" r="11"/><circle class="l" cx="151" cy="90" r="11"/>
+          <path class="l f" d="M2 101H198"/>
+          <circle class="l hi" cx="132" cy="76" r="5"/>
+          <path class="dim" d="M132 71L120 26"/><text x="120" y="20">INVERTER</text>
+          <path class="dim" d="M10 114H190M10 110v8M190 110v8"/>
+          <text x="100" y="127">≈ 4.5 m</text>
+        </svg>
+        <span class="c2c-scale">04 · Vehicle</span>
+        <h3>Complete vehicle</h3>
+        <p>Vehicle safety, ADAS validation and full-vehicle builds, finishing AIR-3 and AIR-9 at national level.</p>
+        <span class="more">Automotive work →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ================= IMPACT ================= -->
 <section class="section" aria-labelledby="impact-h">
   <div class="wrap">
@@ -160,12 +237,7 @@
       <!-- CASE 1 -->
       <a class="case-card reveal" href="work/digital-twin.html" data-domains="semiconductor automotive">
         <div class="case-media">
-          <!-- TODO: replace placeholder with <img src="assets/img/digital-twin.webp" alt="..."> -->
-          <div class="ph ph-semi">
-            <svg class="ph-art" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="25" y="25" width="50" height="50"/><rect x="38" y="38" width="24" height="24"/><path d="M35 25V10M50 25V10M65 25V10M35 75v15M50 75v15M65 75v15M25 35H10M25 50H10M25 65H10M75 35h15M75 50h15M75 65h15"/><path d="M42 42c6-10 12-10 16 0" /></svg>
-            <span class="ph-note">Image coming soon</span>
-            <span class="ph-num">01</span>
-          </div>
+          <img class="bp-img" src="assets/img/igbt-blueprint.svg" alt="Blueprint cross-section of an IGBT power module showing wirebonds, dies, DBC substrate and heatsink" loading="lazy">
         </div>
         <div class="case-body">
           <div class="dtags"><span class="dtag semiconductor">Semiconductor</span><span class="dtag automotive">Automotive</span></div>
