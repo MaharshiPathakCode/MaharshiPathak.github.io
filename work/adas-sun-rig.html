@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADAS Sun Glare Rig · Maharshi Pathak</title>
 <meta name="description" content="Case study: a standardised test system that uses controllable LED matrices and a MATLAB sun-trajectory model to test ADAS cameras against sun glare. CARISSMA, TH Ingolstadt.">
-<meta name="theme-color" content="#ff5200">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h32v23l-9 9H0z' fill='%23ff5200'/><text x='16' y='21' font-family='Arial' font-weight='900' font-size='14' fill='white' text-anchor='middle'>MP</text></svg>">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h32v23l-9 9H0z' fill='%230f766e'/><text x='16' y='21' font-family='Arial' font-weight='900' font-size='14' fill='white' text-anchor='middle'>MP</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -47,7 +47,7 @@
       <h1>ADAS camera vs. sunlight</h1>
       <p class="lede">A low sun can blind an ADAS camera exactly when the driver relies on it most. Real-world glare is hard to reproduce: it depends on date, time, location and heading. At CARISSMA, I worked on bringing it into the lab, making it controllable and repeatable.</p>
       <dl class="meta">
-        <div><dt>Role</dt><dd>Project engineer (M.Sc.)</dd></div>
+        <div><dt>Role</dt><dd>Project engineer (M.Eng.)</dd></div>
         <div><dt>Where</dt><dd>CARISSMA, TH Ingolstadt</dd></div>
         <div><dt>Domain</dt><dd>ADAS sensor validation</dd></div>
         <div><dt>Tools</dt><dd>MATLAB, Simulink, LED matrices</dd></div>
@@ -78,7 +78,7 @@
         <p><strong>2. Map it to light.</strong> The predicted position drives a matrix of controllable LEDs, so the "sun" appears at the right point in the camera's field of view.</p>
         <p><strong>3. Test the camera.</strong> The ADAS camera is evaluated under identical, repeatable glare scenarios.</p>
 
-        <h3 style="font-family:var(--font-display);text-transform:uppercase;font-size:1.5rem;margin-top:2rem">Try it: sun over Ingolstadt</h3>
+        <h3 style="font-family:var(--font-display);margin-top:2rem">Try it: sun over Ingolstadt</h3>
         <p>Change the date and time to see the sun's path, which LED would light up, and how the glare risk changes for a forward-facing camera.</p>
 
         <div class="sun-widget">
