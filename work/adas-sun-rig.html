@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADAS Sun Glare Rig · Maharshi Pathak</title>
+<meta name="description" content="Case study: a standardised test system that uses controllable LED matrices and a MATLAB sun-trajectory model to test ADAS cameras against sun glare. CARISSMA, TH Ingolstadt.">
+<meta name="theme-color" content="#ff5200">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h32v23l-9 9H0z' fill='%23ff5200'/><text x='16' y='21' font-family='Arial' font-weight='900' font-size='14' fill='white' text-anchor='middle'>MP</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="../index.html" class="logo" aria-label="Maharshi Pathak, home"><span class="logo-mark">MP</span>Pathak</a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#capabilities">Capabilities</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a href="../index.html#contact" class="btn btn-primary btn-sm nav-hire">Hire me</a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="case-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#work">← All work</a>
+      <div class="dtags"><span class="dtag automotive">Automotive · ADAS</span></div>
+      <h1>ADAS camera vs. sunlight</h1>
+      <p class="lede">A low sun can blind an ADAS camera exactly when the driver relies on it most. Real-world glare is hard to reproduce: it depends on date, time, location and heading. At CARISSMA, I worked on bringing it into the lab, making it controllable and repeatable.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Project engineer (M.Sc.)</dd></div>
+        <div><dt>Where</dt><dd>CARISSMA, TH Ingolstadt</dd></div>
+        <div><dt>Domain</dt><dd>ADAS sensor validation</dd></div>
+        <div><dt>Tools</dt><dd>MATLAB, Simulink, LED matrices</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <div class="wrap case-cols">
+      <h2><small>01</small>The challenge</h2>
+      <div class="prose">
+        <p>Testing cameras against sun interference on the road means waiting for the right weather, time and angle, and never getting exactly the same conditions twice. That makes it nearly impossible to compare camera versions or algorithms fairly.</p>
+        <p>The aim: a <strong>standardised test system</strong> that can reproduce the sun's position and intensity on demand.</p>
+        <div class="figure">
+          <!-- TODO: replace with <img src="../assets/img/sun-rig.webp" alt="LED matrix test rig at CARISSMA"> -->
+          <div class="ph ph-auto"><span class="ph-note">Add image: LED matrix test rig</span><span class="ph-num">02</span></div>
+        </div>
+        <p class="caption">Test rig with controllable LED matrices.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <div class="wrap case-cols">
+      <h2><small>02</small>The approach</h2>
+      <div class="prose">
+        <p><strong>1. Predict the sun.</strong> A MATLAB pipeline computes the sun's trajectory (elevation and azimuth) for a given location, date and time.</p>
+        <p><strong>2. Map it to light.</strong> The predicted position drives a matrix of controllable LEDs, so the "sun" appears at the right point in the camera's field of view.</p>
+        <p><strong>3. Test the camera.</strong> The ADAS camera is evaluated under identical, repeatable glare scenarios.</p>
+
+        <h3 style="font-family:var(--font-display);text-transform:uppercase;font-size:1.5rem;margin-top:2rem">Try it: sun over Ingolstadt</h3>
+        <p>Change the date and time to see the sun's path, which LED would light up, and how the glare risk changes for a forward-facing camera.</p>
+
+        <div class="sun-widget">
+          <div class="sun-top">
+            <svg class="sun-sky" viewBox="0 0 400 220" role="img" aria-label="Sun path across the sky for the selected date">
+              <line x1="0" y1="154" x2="400" y2="154" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/>
+              <g font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity=".6" text-anchor="middle">
+                <text x="84" y="170">E</text><text x="200" y="170">S</text><text x="316" y="170">W</text>
+              </g>
+              <path class="sun-path" fill="none" stroke="#ff8a00" stroke-width="2" stroke-dasharray="4 4"/>
+              <line class="sun-ray" x1="0" y1="0" x2="200" y2="196" stroke="#ffb703" stroke-width="2"/>
+              <rect x="186" y="188" width="28" height="18" rx="3" fill="currentColor" fill-opacity=".75"/>
+              <circle cx="200" cy="197" r="5" fill="#0ea5e9"/>
+              <circle class="sun-dot" r="11" fill="#ffb703" stroke="#fff3c4" stroke-width="3"/>
+            </svg>
+            <div>
+              <div class="matrix" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <p class="matrix-cap">LED matrix: active "sun" position</p>
+            </div>
+          </div>
+          <div class="sun-controls">
+            <label for="sun-day">Date · <output id="sun-day-out"></output>
+              <input id="sun-day" type="range" min="1" max="365" value="355"></label>
+            <label for="sun-hour">Solar time · <output id="sun-hour-out"></output>
+              <input id="sun-hour" type="range" min="4" max="20.5" step="0.25" value="9"></label>
+          </div>
+          <div class="readouts">
+            <div><span>Elevation</span><b id="r-el">–</b></div>
+            <div><span>Azimuth</span><b id="r-az">–</b></div>
+            <div><span>Glare risk</span><b id="r-risk">–</b></div>
+          </div>
+        </div>
+        <p class="caption">Illustrative model: simplified solar geometry for Ingolstadt (48.8° N), solar time, no refraction. Glare risk here is a simple elevation heuristic, not the project's evaluation method.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <div class="wrap case-cols">
+      <h2><small>03</small>Outcome</h2>
+      <div class="prose">
+        <p>A <strong>standardised, repeatable test setup</strong> for evaluating ADAS cameras under sun interference, with a MATLAB sun-trajectory pipeline that turns any location, date and time into a lab scenario.</p>
+        <!-- TODO: add measured outcomes when available, e.g. number of scenarios, test time saved, findings about camera behaviour -->
+        <div class="figure">
+          <div class="ph ph-auto"><span class="ph-note">Add image: camera output under glare</span><span class="ph-num">→</span></div>
+        </div>
+        <p class="caption">Camera output under simulated glare.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <div class="wrap case-cols">
+      <h2><small>04</small>What this means for your team</h2>
+      <div class="prose">
+        <p><strong>ADAS &amp; validation teams:</strong> I can design test setups that make hard-to-reproduce real-world conditions measurable and comparable.</p>
+        <p><strong>Any engineering team:</strong> I connect physical models (here, solar geometry) to hardware and software, and I care about repeatability.</p>
+        <div class="tags" style="margin-top:1rem"><span class="tag">MATLAB</span><span class="tag">Simulink</span><span class="tag">Camera sensors</span><span class="tag">Test design</span><span class="tag">Sensor technology</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-band-inner">
+      <h2>Building or validating <span>ADAS systems?</span></h2>
+      <div class="btn-row">
+        <a href="../index.html#contact" class="btn btn-primary">Let's talk <span class="arrow">→</span></a>
+        <a href="../assets/Resume_MaharshiPathak.pdf" class="btn btn-ghost" download>Download CV</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <a class="next-case" href="redshox-atv.html"><div><span>Next case study</span><strong>REDSHOX: 30-engineer ATV build</strong></div><span aria-hidden="true">→</span></a>
+  </div>
+</main>
+
+<div class="checker" aria-hidden="true"></div>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© <span data-year>2026</span> Maharshi Pathak · Ingolstadt, DE</span>
+    <span><a href="https://www.linkedin.com/in/pathakmaharshi/" target="_blank" rel="noopener">LinkedIn</a> · <a href="../index.html">Home</a></span>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/case.js" defer></script>
+</body>
+</html>
