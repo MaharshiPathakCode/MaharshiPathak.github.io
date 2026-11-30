@@ -4,11 +4,11 @@
 <style>
 .bp-l{fill:none;stroke:#cfe3f1;stroke-width:1.4}
 .bp-f{stroke:#cfe3f1;stroke-width:1.2}
-.bp-s{font:500 9px 'JetBrains Mono',ui-monospace,monospace;fill:#8fb2cb;letter-spacing:.08em}
-.bp-t{font:600 10px 'JetBrains Mono',ui-monospace,monospace;fill:#cfe3f1;letter-spacing:.06em}
+.bp-s{font:500 9px 'IBM Plex Mono',ui-monospace,monospace;fill:#8fb2cb;letter-spacing:.08em}
+.bp-t{font:600 10px 'IBM Plex Mono',ui-monospace,monospace;fill:#cfe3f1;letter-spacing:.06em}
 .bp-dim{stroke:#7fa3bd;stroke-width:1;fill:none}
 .bp-ball{fill:#0b2233;stroke:#5eead4;stroke-width:1.4}
-.bp-n{font:700 11px 'JetBrains Mono',ui-monospace,monospace;fill:#5eead4;text-anchor:middle}
+.bp-n{font:700 11px 'IBM Plex Mono',ui-monospace,monospace;fill:#5eead4;text-anchor:middle}
 .bp-wire{fill:none;stroke:#5eead4;stroke-width:2;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:bpdraw 1.8s cubic-bezier(.4,0,.2,1) forwards}
 .bp-heat{fill:#f59e0b;opacity:0;animation:bpheat 2.8s ease-in infinite}
 .bp-wait .bp-wire,.bp-wait .bp-heat{animation-play-state:paused}

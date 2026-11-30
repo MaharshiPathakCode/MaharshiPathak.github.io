@@ -9,8 +9,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h32v23l-9 9H0z' fill='%230f766e'/><text x='16' y='21' font-family='Arial' font-weight='900' font-size='14' fill='white' text-anchor='middle'>MP</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/media.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -61,11 +62,11 @@
       <div class="prose">
         <p>Testing cameras against sun interference on the road means waiting for the right weather, time and angle, and never getting exactly the same conditions twice. That makes it nearly impossible to compare camera versions or algorithms fairly.</p>
         <p>The aim: a <strong>standardised test system</strong> that can reproduce the sun's position and intensity on demand.</p>
-        <div class="figure">
-          <!-- TODO: replace with <img src="../assets/img/sun-rig.webp" alt="LED matrix test rig at CARISSMA"> -->
-          <div class="ph ph-auto"><span class="ph-note">Add image: LED matrix test rig</span><span class="ph-num">02</span></div>
+        <div class="figure portrait-pair">
+          <img src="../assets/img/projects/adas-rig-card.webp" alt="Sun-simulator test rig at CARISSMA: a high-power LED lamp head on a motorised mount with battery supply, calibration checkerboard behind" loading="lazy" width="1000" height="976">
+          <img src="../assets/img/projects/adas-bench.webp" alt="Control bench: custom control box with LCD and switches, power supply and laptop running the lamp control software" loading="lazy" width="1400" height="645">
         </div>
-        <p class="caption">Test rig with controllable LED matrices.</p>
+        <p class="caption">The rig in the CARISSMA lab: LED lamp head on a motorised mount (left), and the control box and laptop that drive it (right).</p>
       </div>
     </div>
   </section>
@@ -74,7 +75,11 @@
     <div class="wrap case-cols">
       <h2><small>02</small>The approach</h2>
       <div class="prose">
-        <p><strong>1. Predict the sun.</strong> A MATLAB pipeline computes the sun's trajectory (elevation and azimuth) for a given location, date and time.</p>
+        <p><strong>1. Predict the sun.</strong> A MATLAB pipeline computes the sun's trajectory (elevation and azimuth) for a given location, date and time, using the equation of time, local solar time, hour angle and solar declination.</p>
+        <div class="figure wide-shot">
+          <img src="../assets/img/projects/adas-matlab.webp" alt="MATLAB script computing solar elevation and azimuth, with plots of elevation and azimuth angle over the day" loading="lazy" width="1527" height="649">
+        </div>
+        <p class="caption">My MATLAB sun-position script, with elevation and azimuth plotted over one day.</p>
         <p><strong>2. Map it to light.</strong> The predicted position drives a matrix of controllable LEDs, so the "sun" appears at the right point in the camera's field of view.</p>
         <p><strong>3. Test the camera.</strong> The ADAS camera is evaluated under identical, repeatable glare scenarios.</p>
 
@@ -85,7 +90,7 @@
           <div class="sun-top">
             <svg class="sun-sky" viewBox="0 0 400 220" role="img" aria-label="Sun path across the sky for the selected date">
               <line x1="0" y1="154" x2="400" y2="154" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/>
-              <g font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity=".6" text-anchor="middle">
+              <g font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" fill-opacity=".6" text-anchor="middle">
                 <text x="84" y="170">E</text><text x="200" y="170">S</text><text x="316" y="170">W</text>
               </g>
               <path class="sun-path" fill="none" stroke="#ff8a00" stroke-width="2" stroke-dasharray="4 4"/>
@@ -128,10 +133,6 @@
       <div class="prose">
         <p>A <strong>standardised, repeatable test setup</strong> for evaluating ADAS cameras under sun interference, with a MATLAB sun-trajectory pipeline that turns any location, date and time into a lab scenario.</p>
         <!-- TODO: add measured outcomes when available, e.g. number of scenarios, test time saved, findings about camera behaviour -->
-        <div class="figure">
-          <div class="ph ph-auto"><span class="ph-note">Add image: camera output under glare</span><span class="ph-num">→</span></div>
-        </div>
-        <p class="caption">Camera output under simulated glare.</p>
       </div>
     </div>
   </section>

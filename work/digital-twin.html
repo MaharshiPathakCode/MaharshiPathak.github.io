@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inverter Digital Twin · Maharshi Pathak</title>
-<meta name="description" content="Case study: building a digital twin of a power electronics inverter and optimising wirebond performance with CAD-to-ANSYS simulation. Master's thesis at IIMo × THI.">
+<meta name="description" content="Case study: coupled electro-thermal FEA of wire bonds in a SiC power module, the core of a power-electronics inverter digital twin. Interactive explainer with ANSYS results. Master's thesis at THI.">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h32v23l-9 9H0z' fill='%230f766e'/><text x='16' y='21' font-family='Arial' font-weight='900' font-size='14' fill='white' text-anchor='middle'>MP</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/media.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,12 +46,12 @@
       <a class="back" href="../index.html#work">← All work</a>
       <div class="dtags"><span class="dtag semiconductor">Semiconductor</span><span class="dtag automotive">Automotive</span></div>
       <h1>Digital twin of a power electronics inverter</h1>
-      <p class="lede">Inverters are where an electric vehicle's power meets its weakest links: the wirebonds inside the power module. My Master's thesis (completed April 2026) built a simulation model that mirrors the physical inverter, so its performance and reliability can be predicted instead of found out on the test bench.</p>
+      <p class="lede">Inverters are where an electric vehicle's power meets its weakest links: the wire bonds inside the power module. My Master's thesis (completed April 2026) built a coupled electro-thermal simulation of a SiC power module. It shows exactly when a bond wire stops cooling the chip and starts heating it, so that can be predicted instead of found out on the test bench.</p>
       <dl class="meta">
         <div><dt>Role</dt><dd>Master's thesis researcher</dd></div>
         <div><dt>Where</dt><dd>IIMo × TH Ingolstadt</dd></div>
         <div><dt>When</dt><dd>2025 — 04/2026</dd></div>
-        <div><dt>Tools</dt><dd>ANSYS Workbench, CAD, MATLAB</dd></div>
+        <div><dt>Tools</dt><dd>ANSYS 2023 R2, SpaceClaim, optiSLang</dd></div>
       </dl>
     </div>
   </section>
@@ -60,7 +61,7 @@
       <h2><small>01</small>The challenge</h2>
       <div class="prose">
         <p>Power modules see large, repeated temperature swings. The <strong>wirebonds</strong> connecting the semiconductor dies are among the first things to fatigue, and finding that out through physical testing is slow and expensive.</p>
-        <p>The goal: a <strong>digital twin</strong>, a simulation model tied to the real inverter's geometry and behaviour, that lets engineers analyse subsystem performance and test design changes virtually.</p>
+        <p>The goal: a <strong>digital twin</strong> of the module, a simulation tied to its real geometry and materials, that predicts junction temperature and the thermal impedance curve Z<sub>th</sub>(t). Most published models treat the wire as a passive heat path. I tested whether that holds once the wire carries real current.</p>
         <h3 style="font-family:var(--font-display);margin-top:2rem">Inside an IGBT power module</h3>
         <p>Click a part on the drawing or in the list to see what it does and how it fails.</p>
         <figure class="bp-fig bp-wait" aria-describedby="bp-info">
@@ -70,11 +71,11 @@
 <style>
 .bp-l{fill:none;stroke:#cfe3f1;stroke-width:1.4}
 .bp-f{stroke:#cfe3f1;stroke-width:1.2}
-.bp-s{font:500 9px 'JetBrains Mono',ui-monospace,monospace;fill:#8fb2cb;letter-spacing:.08em}
-.bp-t{font:600 10px 'JetBrains Mono',ui-monospace,monospace;fill:#cfe3f1;letter-spacing:.06em}
+.bp-s{font:500 9px 'IBM Plex Mono',ui-monospace,monospace;fill:#8fb2cb;letter-spacing:.08em}
+.bp-t{font:600 10px 'IBM Plex Mono',ui-monospace,monospace;fill:#cfe3f1;letter-spacing:.06em}
 .bp-dim{stroke:#7fa3bd;stroke-width:1;fill:none}
 .bp-ball{fill:#0b2233;stroke:#5eead4;stroke-width:1.4}
-.bp-n{font:700 11px 'JetBrains Mono',ui-monospace,monospace;fill:#5eead4;text-anchor:middle}
+.bp-n{font:700 11px 'IBM Plex Mono',ui-monospace,monospace;fill:#5eead4;text-anchor:middle}
 .bp-wire{fill:none;stroke:#5eead4;stroke-width:2;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:bpdraw 1.8s cubic-bezier(.4,0,.2,1) forwards}
 .bp-heat{fill:#f59e0b;opacity:0;animation:bpheat 2.8s ease-in infinite}
 .bp-wait .bp-wire,.bp-wait .bp-heat{animation-play-state:paused}
@@ -227,27 +228,165 @@
     </div>
   </section>
 
+  <section class="case-section twin-section" id="explainer">
+    <div class="wrap">
+      <div class="twin-intro">
+        <h2><small>02</small>See it work</h2>
+        <p>My thesis asked one question: <strong>when does a bond wire stop being a simple heat path and start acting like a heater?</strong> Step through the story, or change the settings yourself. Every steady-state value comes from my ANSYS simulations.</p>
+      </div>
+
+      <div class="twin">
+        <ol class="twin-chapters" aria-label="Guided story">
+          <li><button class="twin-chapter" type="button" aria-pressed="false" data-cfg='{"mode":"thermal","d":0.30,"n":1,"hold":0.001}'><b>1</b>500 W in a tiny chip
+            <template><h3>500 W in one small SiC chip</h3><p>The SiC die makes all the heat and settles at <strong>328 °C</strong>. Most of it flows <strong>down</strong> through the sintered copper, the Si₃N₄ substrate and into a heatsink held at 25 °C. A little also escapes <strong>up</strong> through the aluminium wire.</p></template></button></li>
+          <li><button class="twin-chapter" type="button" aria-pressed="false" data-cfg='{"mode":"thermal","d":0.30,"n":1}'><b>2</b>Switch off and cool down
+            <template><h3>The cool-down: from microseconds to a minute</h3><p>With the power off, the chip drops about 300 °C in roughly 0.1 s. For the first ~10 ms <strong>the wire doesn't matter at all</strong>, because the cooling front hasn't reached it yet. This cooling curve, Z<sub>th</sub>(t), is what engineers use to check a module's thermal health.</p></template></button></li>
+          <li><button class="twin-chapter" type="button" aria-pressed="false" data-cfg='{"mode":"thermal","d":1.00,"n":1}'><b>3</b>A thicker wire
+            <template><h3>Thicker wire: better path, bigger heat store</h3><p>Going from 0.25 mm to 1.00 mm lowers the steady-state chip temperature by only <strong>7.7 °C (−2.3%)</strong>. The bigger wire also <strong>stores heat</strong> and releases it slowly, so the cooling curve shifts to the right. Better in steady state, slower in a transient: that's the trade-off.</p></template></button></li>
+          <li><button class="twin-chapter" type="button" aria-pressed="false" data-cfg='{"mode":"coupled","d":0.25,"n":1}'><b>4</b>Push 100 A through it
+            <template><h3>Add current, and the wire becomes a heater</h3><p>With 100 A through a 0.25 mm wire, Joule heating (I²R) adds <strong>25.3 W</strong>. The wire reaches <strong>562 °C, hotter than the chip</strong>, so at the bond foot heat flows <em>back into</em> the die (red dots). The chip ends up <strong>30.7 °C hotter</strong> than the thermal-only model predicts. A model that ignores this gets it wrong.</p></template></button></li>
+          <li><button class="twin-chapter" type="button" aria-pressed="false" data-cfg='{"mode":"coupled","d":0.50,"n":2}'><b>5</b>The fix
+            <template><h3>The fix: size it, or split it</h3><p>A single <strong>0.50 mm</strong> wire cuts Joule heating to 8.5 W, and the chip rises only 2.2 °C, under the 5 °C design threshold. <strong>Two</strong> 0.50 mm wires share the current and bring it below <strong>1 W</strong>. Joule power falls with 1/N, so more parallel wires are the most effective fix.</p></template></button></li>
+        </ol>
+
+        <div class="twin-narr" aria-live="polite"></div>
+
+        <div class="twin-stage">
+          <figure class="twin-figure">
+            <svg class="twin-stack" viewBox="0 0 640 372" role="img" aria-labelledby="tw-t tw-d">
+              <title id="tw-t">Animated cross-section of the thesis power-module model</title>
+              <desc id="tw-d">Aluminium wire bond on a SiC die, sintered copper, Si3N4 AMB substrate and copper heatsink, coloured by temperature. Dots show heat flow; when current flows, the wire glows from Joule heating.</desc>
+              <defs>
+                <pattern id="tw-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#cfe3f1" stroke-opacity=".06"/></pattern>
+                <linearGradient id="tw-wire-grad" gradientUnits="userSpaceOnUse" x1="246" y1="0" x2="476" y2="0">
+                  <stop offset="0"/><stop offset=".35"/><stop offset=".6"/><stop offset=".85"/><stop offset="1"/>
+                </linearGradient>
+                <radialGradient id="tw-hot" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#f97316" stop-opacity=".55"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient>
+                <filter id="tw-blur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+                <pattern id="tw-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#000" stroke-opacity=".18"/></pattern>
+              </defs>
+              <rect width="640" height="372" fill="#0b2233"/>
+              <rect width="640" height="372" fill="url(#tw-grid)"/>
+
+              <!-- stack (vertical scale exaggerated) -->
+              <rect data-layer="sink" x="60" y="262" width="520" height="78" class="tw-l"/>
+              <rect x="60" y="262" width="520" height="78" fill="url(#tw-hatch)" pointer-events="none"/>
+              <ellipse class="tw-hotspot" cx="250" cy="262" rx="150" ry="60" fill="url(#tw-hot)" opacity="0"/>
+              <rect data-layer="cuBot" x="90" y="250" width="460" height="12" class="tw-l"/>
+              <rect data-layer="ceramic" x="90" y="238" width="460" height="12" class="tw-l"/>
+              <rect data-layer="cuTop" x="90" y="226" width="330" height="12" class="tw-l"/>
+              <rect data-layer="cuPad" x="440" y="226" width="110" height="12" class="tw-l"/>
+              <rect data-layer="sinter" x="200" y="214" width="100" height="12" class="tw-l"/>
+              <rect data-layer="die" x="200" y="180" width="100" height="34" class="tw-l"/>
+              <rect data-layer="pad" x="214" y="167" width="72" height="13" class="tw-l"/>
+
+              <!-- wire(s) -->
+              <g class="tw-glow" style="opacity:0" filter="url(#tw-blur)"><rect x="246" y="140" width="230" height="30" rx="8" fill="#fb923c"/></g>
+              <g class="tw-wire-body"><rect class="tw-bar" x="246" y="155" width="230" height="12" fill="url(#tw-wire-grad)"/><rect class="tw-foot" x="452" y="155" width="24" height="71" fill="url(#tw-wire-grad)"/></g>
+              <g class="tw-wire-body" style="display:none"><rect class="tw-bar" x="246" y="155" width="230" height="12" fill="url(#tw-wire-grad)"/><rect class="tw-foot" x="452" y="155" width="24" height="71" fill="url(#tw-wire-grad)"/></g>
+              <path class="tw-electrons" d="M252 165H462V224" style="display:none"/>
+              <path class="tw-electrons" d="M252 165H462V224" style="display:none"/>
+
+              <!-- heat backflow arrow (wire hotter than chip) -->
+              <g class="tw-backflow" style="opacity:0">
+                <path d="M300 128H262V150" fill="none" stroke="#f87171" stroke-width="2"/>
+                <path d="M262 156l-5-9h10z" fill="#f87171"/>
+                <text x="306" y="132" class="tw-s" fill="#fca5a5">HEAT FLOWS BACK INTO THE CHIP</text>
+              </g>
+
+              <g class="tw-particles"></g>
+
+              <!-- live temperature tags -->
+              <g class="tw-tag-chip"><path d="M200 197H150" class="tw-lead"/><rect x="88" y="186" width="62" height="22" rx="4"/><text x="119" y="201" text-anchor="middle" class="tw-tagt">–</text><text x="88" y="180" class="tw-s">SiC DIE</text></g>
+              <g class="tw-tag-wire"><path d="M400 155V110" class="tw-lead"/><rect x="369" y="88" width="62" height="22" rx="4"/><text x="400" y="103" text-anchor="middle" class="tw-tagt">–</text><text x="437" y="103" class="tw-s">Al WIRE</text></g>
+
+              <!-- labels -->
+              <g class="tw-s">
+                <text x="592" y="232">Cu</text>
+                <text x="592" y="247">Si₃N₄</text>
+                <text x="592" y="259">Cu</text>
+                <text x="306" y="223">Cu SINTER</text>
+                <text x="592" y="306">HEATSINK</text>
+                <text x="592" y="318" fill="#7dd3fc">25 °C</text>
+                <path d="M556 232H586M556 244H586M556 256H586" stroke="#7fa3bd" stroke-width=".8"/>
+                <path d="M580 300H586" stroke="#7fa3bd" stroke-width=".8"/>
+              </g>
+              <text x="20" y="28" class="tw-t">THESIS MODEL · SiC MOSFET · AMB SUBSTRATE</text>
+              <text x="20" y="360" class="tw-s" opacity=".7">VERTICAL SCALE EXAGGERATED · COLOURS ON A FIXED 25–565 °C SCALE</text>
+              <!-- colour bar -->
+              <defs><linearGradient id="tw-cbar" x1="0" x2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset=".2" stop-color="#06b6d4"/><stop offset=".4" stop-color="#22c55e"/><stop offset=".6" stop-color="#facc15"/><stop offset=".8" stop-color="#f97316"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs>
+              <rect x="470" y="20" width="150" height="7" rx="2" fill="url(#tw-cbar)"/>
+              <text x="470" y="40" class="tw-s">25</text><text x="545" y="40" class="tw-s" text-anchor="middle">295</text><text x="620" y="40" class="tw-s" text-anchor="end">565 °C</text>
+            </svg>
+          </figure>
+
+          <div class="twin-side">
+            <svg class="twin-chart" viewBox="0 0 420 240" role="img" aria-label="Chip and wire temperature over time, logarithmic time axis from 1 microsecond to 60 seconds">
+              <g class="tw-grid"></g>
+              <line class="tw-ref" x1="50" x2="404" style="display:none"/>
+              <text class="tw-ref-lab" x="400" text-anchor="end" style="display:none">thermal-only chip</text>
+              <path class="tw-c-chip-ghost"/><path class="tw-c-wire-ghost"/>
+              <path class="tw-c-chip"/><path class="tw-c-wire"/>
+              <line class="tw-head" y1="18" y2="214"/>
+              <circle class="tw-dot-chip" r="4.5"/><circle class="tw-dot-wire" r="4.5"/>
+            </svg>
+            <div class="twin-legend"><span class="k-chip">Chip</span><span class="k-wire">Wire</span><span class="twin-phase" data-out="phase"></span></div>
+            <div class="twin-time">
+              <button class="twin-play" type="button" aria-label="Play"><svg viewBox="0 0 24 24"><path class="i-play" d="M7 4l13 8-13 8z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+              <input class="twin-scrub" type="range" min="0" max="1000" value="0" aria-label="Simulation time, 1 microsecond to 60 seconds">
+              <output data-out="t">1 µs</output>
+            </div>
+            <dl class="twin-readouts">
+              <div><dt>Chip T</dt><dd data-out="chip">–</dd></div>
+              <div><dt>Wire T</dt><dd data-out="wire">–</dd></div>
+              <div><dt>Joule heat</dt><dd data-out="p">–</dd></div>
+              <div><dt>Current density</dt><dd data-out="j">–</dd></div>
+              <div class="wide"><dt>Package R<sub>th</sub> (steady state)</dt><dd data-out="rth">–</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="twin-controls" role="group" aria-label="Simulation settings">
+          <div class="seg"><span>Load</span>
+            <button type="button" data-set="mode" data-val="thermal">Heat only</button>
+            <button type="button" data-set="mode" data-val="coupled">+ 100 A current</button>
+          </div>
+          <div class="seg"><span>Wire size</span>
+            <button type="button" data-set="d" data-val="0.25">0.25</button>
+            <button type="button" data-set="d" data-val="0.30">0.30</button>
+            <button type="button" data-set="d" data-val="0.50">0.50</button>
+            <button type="button" data-set="d" data-val="1.00">1.00 mm</button>
+          </div>
+          <div class="seg"><span>Wires</span>
+            <button type="button" data-set="n" data-val="1">1</button>
+            <button type="button" data-set="n" data-val="2">2</button>
+          </div>
+        </div>
+      </div>
+      <p class="caption twin-note">Steady-state temperatures and Joule power are my thesis FEA results (ANSYS 2023 R2, 201 log-spaced steps from 1 µs to 60 s). The curves between them are smooth fits to the thesis plots, drawn for illustration. Greyed-out settings were not simulated.</p>
+    </div>
+  </section>
+
   <section class="case-section">
     <div class="wrap case-cols">
-      <h2><small>02</small>The approach</h2>
+      <h2><small>03</small>The approach</h2>
       <div>
-        <p class="prose" style="color:var(--text-2)">Click through each stage of the pipeline (or use the ← → arrow keys).</p>
+        <p class="prose" style="color:var(--text-2)">Click through each stage of the workflow (or use the ← → arrow keys).</p>
         <div class="pipeline">
-          <div class="pipe-steps" role="tablist" aria-label="Digital twin pipeline">
-            <button class="pipe-step" role="tab" type="button">CAD geometry</button>
-            <button class="pipe-step" role="tab" type="button">ANSYS integration</button>
-            <button class="pipe-step" role="tab" type="button">Wirebond analysis</button>
-            <button class="pipe-step" role="tab" type="button">Real-time performance</button>
-            <button class="pipe-step" role="tab" type="button">Digital twin</button>
+          <div class="pipe-steps" role="tablist" aria-label="Thesis simulation workflow">
+            <button class="pipe-step" role="tab" type="button">CAD model</button>
+            <button class="pipe-step" role="tab" type="button">Mesh &amp; boundary conditions</button>
+            <button class="pipe-step" role="tab" type="button">Thermal transient</button>
+            <button class="pipe-step" role="tab" type="button">Coupled electro-thermal</button>
+            <button class="pipe-step" role="tab" type="button">Calibration (AMOP)</button>
           </div>
           <div class="pipe-progress"><i></i></div>
           <div class="pipe-panel" role="tabpanel" aria-live="polite"></div>
-          <!-- Panel contents (edit freely; add specifics and numbers when ready) -->
-          <template class="pipe-content"><h3>CAD geometry</h3><p>The inverter's power module geometry is prepared and simplified for simulation: dies, substrate, baseplate and wirebond layout, keeping only the detail that affects thermal and mechanical behaviour.</p></template>
-          <template class="pipe-content"><h3>ANSYS Workbench integration</h3><p>The CAD model is brought into ANSYS Workbench with materials, contacts and boundary conditions defined, creating a repeatable path from design change to simulation result.</p></template>
-          <template class="pipe-content"><h3>Wirebond analysis &amp; optimisation</h3><p>Wirebond performance is evaluated and optimised, looking at how geometry and layout affect the loads the bonds experience in operation.</p></template>
-          <template class="pipe-content"><h3>Real-time performance analysis</h3><p>Inverter subsystems are analysed for real-time performance, so the model can respond to operating conditions rather than one static load case.</p></template>
-          <template class="pipe-content"><h3>The digital twin</h3><p>Together, these stages form a digital twin: a virtual inverter that mirrors the physical one, so engineers can explore design and operating changes without building new hardware.</p></template>
+          <template class="pipe-content"><h3>CAD model in SpaceClaim</h3><p>A simplified single-chip SiC MOSFET module, built layer by layer: aluminium wire, copper interconnect, 0.15 mm SiC die, sintered copper die attach, Cu / Si₃N₄ / Cu AMB substrate and a 10 mm copper heatsink. Each layer is its own body, so materials and contacts can be set separately.</p><img src="../assets/img/projects/dt-cad.webp" alt="ANSYS CAD model of the simplified power module: heatsink block, AMB substrate and wire bond on the chip stack" loading="lazy" width="1200" height="788"></template>
+          <template class="pipe-content"><h3>Mesh convergence &amp; boundary conditions</h3><p>A mesh convergence study fixed the element sizes: 0.1 mm on the wire and chip stack, 0.5 mm on the substrate. The heatsink base is held at 25 °C, and the transient runs on 201 log-spaced steps from 1 µs to 60 s to capture six decades of thermal response.</p><img src="../assets/img/projects/dt-mesh.webp" alt="Converged ANSYS mesh around the chip and wire bond" loading="lazy" width="1336" height="648"></template>
+          <template class="pipe-content"><h3>Thermal-only transient</h3><p>First, the wire is a passive heat path: 500 W in the die, no current in the wire. I swept the wire size from 0.25 to 1.00 mm, with one and two wires, and extracted the cooling curves to see how much the top-side path really contributes.</p></template>
+          <template class="pipe-content"><h3>Coupled electro-thermal (Joule heating)</h3><p>Next, 100 A flows through the wire in an ANSYS Coupled Field Transient analysis. Temperature and voltage are solved together, so the wire is both a heat conductor and a heat source, and its resistance rises as it heats. This is the effect most published models leave out.</p></template>
+          <template class="pipe-content"><h3>Sensitivity &amp; calibration with optiSLang AMOP</h3><p>Finally, an automated calibration loop: Latin Hypercube sampling and an adaptive metamodel varied wire width, height and the Cu and Al conductivities to match a reference Z<sub>th</sub> curve over all 201 time steps. It confirmed that <strong>wire geometry is the dominant parameter</strong> in the mid-transient range (RMSE 0.0078).</p><img src="../assets/img/projects/dt-curvefit.webp" alt="Curve-fitting result: calibrated design matching the reference thermal impedance curve" loading="lazy" width="1100" height="931"></template>
         </div>
       </div>
     </div>
@@ -255,39 +394,41 @@
 
   <section class="case-section">
     <div class="wrap case-cols">
-      <h2><small>03</small>Results</h2>
+      <h2><small>04</small>Results</h2>
       <div class="prose">
-        <p>Drag the slider to compare the baseline and optimised wirebond designs.</p>
-        <div class="compare" style="--pos:50%">
-          <!-- TODO: replace both layers' backgrounds with <img> of your ANSYS result plots -->
-          <div class="compare-layer stress-a"><span class="label">Baseline</span></div>
-          <div class="compare-layer compare-after stress-b"><span class="label">Optimised</span></div>
-          <div class="compare-handle"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Compare baseline and optimised design">
-        </div>
-        <p class="caption">Placeholder visual. Real ANSYS result plots will be added here.</p>
-        <div class="callout">Thesis completed in April 2026. Quantified results (e.g. stress or temperature reduction, predicted lifetime) will be added here.</div>
-        <!-- TODO when ready:
         <div class="stat-row">
-          <div><b>−XX%</b><span>peak wirebond stress</span></div>
-          <div><b>XX K</b><span>lower junction temperature</span></div>
-          <div><b>XX×</b><span>faster design iteration</span></div>
-        </div> -->
+          <div><b>562 °C</b><span>wire temperature at 0.25 mm and 100 A, hotter than the chip</span></div>
+          <div><b>+30.7 °C</b><span>chip error if Joule heating is ignored (0.25 mm wire)</span></div>
+          <div><b>&lt;5 °C</b><span>Joule effect with a single 0.50 mm wire</span></div>
+        </div>
+        <h3 class="sub-h">Same 0.30 mm wire, with and without current</h3>
+        <p>Chip surface temperature at 60 s in ANSYS. Without current, the hot spot sits in the middle of the die. With 100 A, the wire heats the whole pad region and the peak moves toward the bond foot.</p>
+        <div class="img-pair">
+          <figure><img src="../assets/img/projects/dt-chip-thermal.webp" alt="ANSYS chip temperature, thermal only, 0.30 mm wire: max 328.08 °C, min 133.34 °C" loading="lazy" width="898" height="527"><figcaption><b>Heat only</b>Max 328.1 °C · min 133.3 °C</figcaption></figure>
+          <figure><img src="../assets/img/projects/dt-chip-coupled.webp" alt="ANSYS chip temperature, coupled electro-thermal with 100 A, 0.30 mm wire: max 340.98 °C, min 241.07 °C" loading="lazy" width="877" height="521"><figcaption><b>+ 100 A current</b>Max 341.0 °C · min 241.1 °C</figcaption></figure>
+        </div>
+        <div class="img-pair stacked">
+          <figure><img src="../assets/img/projects/dt-wire-thermal.webp" alt="ANSYS wire temperature, thermal only, 0.30 mm: max 323.11 °C" loading="lazy" width="1253" height="533"><figcaption><b>Wire, heat only</b>Hottest at the chip end: 323.1 °C</figcaption></figure>
+          <figure><img src="../assets/img/projects/dt-wire-coupled.webp" alt="ANSYS wire temperature, coupled with 100 A, 0.30 mm: max 398.19 °C in the middle of the wire" loading="lazy" width="1253" height="521"><figcaption><b>Wire, + 100 A</b>Hottest mid-span: 398.2 °C</figcaption></figure>
+        </div>
+        <h3 class="sub-h">Joule power: theory vs. simulation</h3>
+        <p>P = I²ρL/A explains the trend. Joule power falls steeply as the wire gets thicker and rises linearly with length. Halving the wire length is as effective as making it thicker.</p>
+        <figure class="plain-fig"><img src="../assets/img/projects/dt-joule.webp" alt="Charts: analytical Joule power versus wire dimension with FEA points, and Joule power versus wire length" loading="lazy" width="1253" height="708"></figure>
+        <div class="callout"><strong>Design rule from the thesis:</strong> one 0.50 mm Al wire keeps Joule heating under the 5 °C threshold at 100 A. To get under 1 °C, use two 0.30 mm or three 0.50 mm wires in parallel. Steady-state package R<sub>th</sub> changes by only 2.5% across wire sizes, so size the wire for <em>current</em>, not for cooling.</div>
       </div>
     </div>
   </section>
 
   <section class="case-section">
     <div class="wrap case-cols">
-      <h2><small>04</small>What this means for your team</h2>
+      <h2><small>05</small>What this means for your team</h2>
       <div class="prose">
-        <p><strong>Semiconductor &amp; power module teams:</strong> I can build and maintain thermal-mechanical simulation pipelines for packaging and interconnect reliability.</p>
-        <p><strong>Automotive teams:</strong> I understand how the inverter fits into the vehicle, and how to make simulation results useful to system-level engineers.</p>
-        <div class="tags" style="margin-top:1rem"><span class="tag">ANSYS Workbench</span><span class="tag">FEA</span><span class="tag">Thermal-mechanical</span><span class="tag">Wirebonds</span><span class="tag">MATLAB</span><span class="tag">Digital Twin</span></div>
+        <p><strong>Semiconductor &amp; power module teams:</strong> I can build coupled electro-thermal FEA models, extract Z<sub>th</sub> curves and calibrate them automatically against measurements.</p>
+        <p><strong>Automotive teams:</strong> I understand how interconnect choices inside the inverter limit current and lifetime at vehicle level, and I can explain that to system engineers.</p>
+        <div class="tags" style="margin-top:1rem"><span class="tag">ANSYS Mechanical</span><span class="tag">SpaceClaim</span><span class="tag">optiSLang AMOP</span><span class="tag">APDL</span><span class="tag">Coupled-field FEA</span><span class="tag">Z<sub>th</sub> / thermal transient</span><span class="tag">SiC power modules</span></div>
       </div>
     </div>
   </section>
-
   <section class="cta-band">
     <div class="wrap cta-band-inner">
       <h2>Need this kind of thinking on <span>your team?</span></h2>
@@ -312,5 +453,6 @@
 </footer>
 <script src="../assets/js/main.js" defer></script>
 <script src="../assets/js/case.js" defer></script>
+<script src="../assets/js/twin-sim.js" defer></script>
 </body>
 </html>

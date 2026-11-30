@@ -1,0 +1,6 @@
+node_modules/
+test-results/
+playwright-report/
+
+# Original photos and thesis PDF (web-ready copies live in assets/img/projects/)
+assets/img/work/
