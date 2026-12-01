@@ -76,15 +76,19 @@
       <h2><small>02</small>The approach</h2>
       <div class="prose">
         <p><strong>Engineering:</strong> I used FEA/FEM to optimise the most heavily loaded parts: the <strong>chassis</strong>, <strong>sprocket assembly</strong> and <strong>axle shaft</strong>. That meant removing material where it wasn't needed and reinforcing where loads were highest.</p>
-        <p>Drag to compare the baseline and optimised design.</p>
-        <div class="compare" style="--pos:50%">
-          <!-- TODO: replace with <img> of your ANSYS stress plots (before / after) -->
-          <div class="compare-layer stress-a"><span class="label">Baseline</span></div>
-          <div class="compare-layer compare-after stress-b"><span class="label">Optimised</span></div>
-          <div class="compare-handle"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Compare baseline and optimised design">
+        <h3 class="sub-h">From CAD to welded steel</h3>
+        <p>The roll cage was designed in <strong>SolidWorks</strong> as a tubular space frame. Before a single tube was cut, we checked it three ways: <strong>mass properties</strong> for weight and centre of gravity, <strong>static FEA</strong> with fixtures and loads on the frame nodes, and a <strong>packaging study</strong> to be sure the engine and gearbox fit inside the cage with clearance.</p>
+        <div class="gallery captioned">
+          <figure class="g-wide"><img src="../assets/img/projects/atv-fea.webp" alt="SolidWorks Simulation of the ATV roll cage with fixtures and loads on the frame nodes and a stress colour scale" loading="lazy" width="1600" height="1200"><figcaption>Static FEA of the roll cage in SolidWorks Simulation, with fixtures and loads on the frame nodes.</figcaption></figure>
+          <figure><img src="../assets/img/projects/atv-cad-mass.webp" alt="SolidWorks mass properties dialog next to the tubular frame model" loading="lazy" width="1200" height="1600"><figcaption>Mass properties check on the tube frame.</figcaption></figure>
+          <figure><img src="../assets/img/projects/atv-packaging.webp" alt="Engine and gearbox CAD models placed inside the rear of the frame" loading="lazy" width="1600" height="1200"><figcaption>Engine and gearbox packaged inside the rear of the cage.</figcaption></figure>
         </div>
-        <p class="caption">Placeholder visual. Real FEA stress plots will be added here.</p>
+        <p>Then the design went to the workshop. Tubes were bent and notched, set on a <strong>jig</strong> to hold the geometry, and <strong>tack-welded</strong> before final welding, so the steel frame matched the CAD model.</p>
+        <div class="gallery captioned">
+          <figure><img src="../assets/img/projects/atv-fab-jig.webp" alt="Partly built roll cage held on a jig in the workshop with the main hoop standing" loading="lazy" width="1200" height="1600"><figcaption>Main hoop set up on the jig.</figcaption></figure>
+          <figure><img src="../assets/img/projects/atv-fab-frame.webp" alt="Complete tack-welded ATV roll cage standing in the workshop" loading="lazy" width="1200" height="1600"><figcaption>Complete roll cage, tack-welded.</figcaption></figure>
+          <figure class="g-wide"><img src="../assets/img/projects/atv-fab-joints.webp" alt="Close-up of the floor tubes and welded nodes of the roll cage" loading="lazy" width="1600" height="1200"><figcaption>Floor members and welded nodes, August 2019.</figcaption></figure>
+        </div>
         <p style="margin-top:1.5rem"><strong>Leadership:</strong> I led the team through the full vehicle development cycle and managed the powertrain, steering, dynamics and suspension work, balancing trade-offs between subsystems. The result was a 25% efficiency gain.</p>
       </div>
     </div>
@@ -127,7 +131,7 @@
   </section>
 
   <div class="wrap">
-    <a class="next-case" href="digital-twin.html"><div><span>Next case study</span><strong>Digital twin of a power electronics inverter</strong></div><span aria-hidden="true">→</span></a>
+    <a class="next-case" href="atom-egvc.html"><div><span>Next case study</span><strong>ATOM: building an eco green vehicle</strong></div><span aria-hidden="true">→</span></a>
   </div>
 </main>
 

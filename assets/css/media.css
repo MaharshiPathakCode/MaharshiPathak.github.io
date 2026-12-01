@@ -112,3 +112,13 @@
   .img-pair, .gallery, .figure.portrait-pair { grid-template-columns: 1fr; }
   .twin-readouts dd { font-size: 1rem; }
 }
+
+/* ---------- Captioned build galleries ---------- */
+.gallery.captioned { margin-bottom: 1.4rem; }
+.gallery.captioned figure { margin: 0; display: flex; flex-direction: column; }
+.gallery.captioned img { flex: 1; }
+.gallery.captioned figcaption { font-size: .8rem; color: var(--text-3); padding: .45rem .1rem 0; line-height: 1.4; }
+.gallery.tall img { aspect-ratio: 3/4; }
+.build-steps { list-style: none; padding: 0; margin: 1.2rem 0; counter-reset: step; display: grid; gap: .7rem; }
+.build-steps li { counter-increment: step; position: relative; padding-left: 2.6rem; }
+.build-steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: .1rem; font-family: var(--font-mono, monospace); font-weight: 600; font-size: .8rem; color: var(--accent-ink); border: 1px solid currentColor; border-radius: 4px; padding: .05rem .3rem; }
