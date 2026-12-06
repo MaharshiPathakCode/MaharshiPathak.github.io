@@ -2,9 +2,11 @@
  * Effects adapted from React Bits (https://github.com/DavidHDev/react-bits)
  * Copyright (c) 2026 David Haz — MIT + Commons Clause. Rewritten in vanilla JS.
  *
- *   DotGrid        — interactive dot field behind the hero (canvas 2D)
- *   DecryptedText  — hero heading decodes from scrambled glyphs on load
- *   SpotlightCard  — cursor-following light + glowing edge on cards
+ *   DotGrid        — hero mesh; the cursor is a heat source and nodes take
+ *                    colours from the FEA result scale (blue → red)
+ *   Scale headline — "chip to chassis" stretches open on load (width axis)
+ *   DecryptedText  — kept, but skipped when the hero uses the scale headline
+ *   SpotlightCard  — kept, applied only to elements marked .spot-card
  */
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,7 +24,7 @@
     hero.prepend(canvas);
     hero.classList.add('has-dotgrid');
 
-    const CFG = { gap: 26, size: 2.2, proximity: 150, push: 22, stiffness: 120, damping: 14,
+    const CFG = { gap: 26, size: 2.2, proximity: 190, push: 10, stiffness: 120, damping: 14,
                   shockRadius: 280, shockStrength: 900 };
     let W = 0, H = 0, dpr = 1, dots = [], colors = {}, raf = 0, last = 0, visible = true;
     let introT = reduce ? 1 : 0;
@@ -31,8 +33,9 @@
 
     function readColors() {
       const cs = getComputedStyle(document.documentElement);
-      colors.base = cs.getPropertyValue('--text-3').trim() || '#6b7177';
-      colors.active = cs.getPropertyValue('--accent').trim() || '#0f766e';
+      colors.base = cs.getPropertyValue('--text-3').trim() || '#5a6a7e';
+      colors.ramp = ['--r1', '--r2', '--r3', '--r4', '--r5'].map(v => cs.getPropertyValue(v).trim());
+      if (colors.ramp.some(c => !c)) colors.ramp = ['#1c47c7', '#1696c8', '#2faf6e', '#e2b814', '#e0531f'];
     }
 
     function resize() {
@@ -109,13 +112,18 @@
         ctx.arc(d.x + d.dx, d.y + d.dy, r, 0, Math.PI * 2);
       }
       ctx.fill();
-      // energised dots near the cursor / shockwave
-      ctx.fillStyle = colors.active;
-      for (const d of dots) {
-        if (d.e <= 0.02) continue;
-        ctx.globalAlpha = 0.45 + 0.55 * Math.min(1, d.e * 1.3);
+      // heated nodes: banded like a contour plot, one path per band
+      ctx.globalAlpha = 0.95;
+      for (let b = 0; b < 5; b++) {
+        ctx.fillStyle = colors.ramp[b];
         ctx.beginPath();
-        ctx.arc(d.x + d.dx, d.y + d.dy, r0 * (1 + 0.9 * d.e), 0, Math.PI * 2);
+        for (const d of dots) {
+          if (d.e <= 0.02) continue;
+          if (Math.min(4, Math.floor(Math.min(1, d.e * 1.15) * 5)) !== b) continue;
+          const r = r0 * (1.2 + 1.5 * d.e);
+          ctx.moveTo(d.x + d.dx + r, d.y + d.dy);
+          ctx.arc(d.x + d.dx, d.y + d.dy, r, 0, Math.PI * 2);
+        }
         ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -162,10 +170,19 @@
     requestAnimationFrame(() => canvas.classList.add('on'));
   })();
 
+  /* ================= Scale headline ================= */
+  (function scaleHeadline() {
+    const ramp = document.querySelector('.hero h1 .ramp');
+    if (!ramp || reduce) return;
+    ramp.classList.add('pre');
+    ramp.getBoundingClientRect(); // commit the narrow state before releasing it
+    setTimeout(() => ramp.classList.remove('pre'), 350);
+  })();
+
   /* ================= DecryptedText ================= */
   (function decryptedText() {
     const h1 = document.querySelector('.hero h1');
-    if (!h1 || reduce) return;
+    if (!h1 || reduce || h1.querySelector('.ramp')) return;
     const CHARSET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/<>=+*';
     const rand = () => CHARSET[(Math.random() * CHARSET.length) | 0];
 
@@ -214,7 +231,7 @@
   /* ================= SpotlightCard ================= */
   (function spotlight() {
     if (!finePointer) return;
-    document.querySelectorAll('.case-card, .c2c-card').forEach(card => {
+    document.querySelectorAll('.spot-card').forEach(card => {
       card.classList.add('spot');
       const light = document.createElement('span'); light.className = 'spot-light';
       const edge = document.createElement('span'); edge.className = 'spot-edge';

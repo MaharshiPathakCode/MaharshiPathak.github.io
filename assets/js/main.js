@@ -93,7 +93,7 @@ document.documentElement.classList.remove('no-js');
 (function domains() {
   const lines = {
     all: 'FEA, digital twins and validation across <strong>semiconductor</strong>, <strong>automotive</strong> and <strong>mechanical</strong> engineering, backed by hands-on vehicle building and team leadership.',
-    semiconductor: 'Power-electronics reliability: built a <strong>digital twin of an inverter</strong> and optimised <strong>wirebond performance</strong> with CAD-to-ANSYS simulation.',
+    semiconductor: 'Power-electronics reliability: built a <strong>digital twin of an inverter</strong> and optimised <strong>wirebond performance</strong> with CAD-to-ANSYS simulation, and made <strong>post-quantum TLS</strong> run faster than RSA on a RISC-V board.',
     automotive: '<strong>Vehicle safety, ADAS sensor validation</strong> and full-vehicle development, from CARISSMA camera test rigs to national motorsport podiums.',
     mechanical: '<strong>Structural FEA, CAD and production engineering</strong>: cut production time by 25% at a bearing maker supplying Honda, TVS and Royal Enfield.'
   };
