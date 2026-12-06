@@ -9,7 +9,7 @@
 .gallery img { width: 100%; height: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); display: block; }
 .gallery .g-wide { grid-column: 1 / -1; }
 .gallery .g-wide img { aspect-ratio: 16/9; }
-.project-media { margin: -1.4rem -1.4rem .2rem; display: grid; grid-template-columns: 3fr 2fr; gap: 2px; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; }
+.project-media { margin: 0 0 .2rem; display: grid; grid-template-columns: 3fr 2fr; gap: 2px; border-radius: 2px; overflow: hidden; }
 .project-media img { width: 100%; height: 170px; object-fit: cover; display: block; }
 
 /* ---------- Thesis figures ---------- */
@@ -26,6 +26,8 @@
 .twin-section { background: linear-gradient(180deg, transparent, var(--surface-2) 10%, var(--surface-2) 90%, transparent); }
 .twin-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2rem; align-items: end; margin-bottom: 1.6rem; }
 .twin-intro p { color: var(--text-2); }
+.twin-intro h2 { font: 700 1.35rem/1.2 var(--font-display); font-stretch: 108%; letter-spacing: -.02em; }
+.twin-intro h2 small { display: block; font-size: .85rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--text-3); margin-bottom: .3rem; }
 .twin {
   --ink: #0b2233; --ink-2: #12344d; --line-ink: #1f4a66; --tx: #cfe3f1; --tx-2: #8fb2cb; --hl: #5eead4;
   background: var(--ink); color: var(--tx); border-radius: 14px; padding: clamp(14px, 2.2vw, 26px);
@@ -122,3 +124,60 @@
 .build-steps { list-style: none; padding: 0; margin: 1.2rem 0; counter-reset: step; display: grid; gap: .7rem; }
 .build-steps li { counter-increment: step; position: relative; padding-left: 2.6rem; }
 .build-steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: .1rem; font-family: var(--font-mono, monospace); font-weight: 600; font-size: .8rem; color: var(--accent-ink); border: 1px solid currentColor; border-radius: 4px; padding: .05rem .3rem; }
+
+/* ---------- Post-quantum retrofit case ---------- */
+.pq-swap { margin: 1.6rem 0 .4rem; border-top: 2px solid var(--line-strong); font-size: .97rem; }
+.pq-swap > div { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.pq-swap-head { color: var(--text-3); font-size: .88rem; }
+.pq-swap b { font-weight: 600; }
+.pq-steps { list-style: none; display: grid; gap: 1rem; margin: 1.4rem 0; counter-reset: pq; }
+.pq-steps li { counter-increment: pq; position: relative; padding-left: 2.2rem; color: var(--text-2); max-width: 40em; }
+.pq-steps li::before { content: counter(pq); position: absolute; left: 0; top: .05rem; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border: 1.5px solid var(--text); border-radius: 50%; font-size: .8rem; font-weight: 700; color: var(--text); }
+.pq-steps b { color: var(--text); font-weight: 600; }
+
+.pq-chart { margin: 1.8rem 0 1rem; }
+.pq-chart-title { font-weight: 600; font-size: .97rem; margin-bottom: 1rem; }
+.pq-bars { position: relative; display: grid; gap: 10px; --lab: 11.5rem; --val: 3rem; }
+.pq-row { display: grid; grid-template-columns: var(--lab) 1fr var(--val); align-items: center; gap: .8rem; min-height: 34px; }
+.pq-lab { font-size: .93rem; color: var(--text-2); }
+.pq-val { font-size: .95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pq-track { position: relative; height: 22px; }
+.pq-bar { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--v) / var(--max) * 100%); border-radius: 0 4px 4px 0; background: var(--text-3); }
+.pq-bar.is-before { background: var(--line); }
+:root[data-theme="dark"] .pq-bar.is-before { background: #3a4f68; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pq-bar.is-before { background: #3a4f68; } }
+.pq-bar.is-final { background: var(--accent); }
+.pq-row:hover .pq-bar { filter: brightness(1.08); }
+.pq-row:hover .pq-lab { color: var(--text); }
+.pq-ref { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 1.5px dashed var(--text); left: calc(var(--lab) + .8rem + (100% - var(--lab) - var(--val) - 1.6rem) * var(--v) / var(--max)); pointer-events: none; }
+.pq-bars { --max: 30; }
+
+.pq-table { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 1.4rem 0; }
+.pq-table summary { cursor: pointer; padding: .9rem 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+.pq-table summary::-webkit-details-marker { display: none; }
+.pq-table summary::after { content: '+'; color: var(--text-3); font-weight: 400; font-size: 1.3rem; line-height: 1; }
+.pq-table[open] summary::after { content: '−'; }
+.pq-table table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; margin-bottom: .8rem; }
+.pq-table th { text-align: left; font-weight: 500; color: var(--text-3); font-size: .88rem; padding: .4rem 0; border-bottom: 1px solid var(--line-strong); }
+.pq-table td { padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.pq-table td:not(:first-child), .pq-table th:not(:first-child) { text-align: right; }
+.pq-table tr:last-child td { font-weight: 600; }
+
+@media (max-width: 560px) {
+  .pq-bars { --lab: 7.5rem; --val: 2.4rem; }
+  .pq-lab { font-size: .85rem; }
+  .pq-swap > div { grid-template-columns: 1fr 1fr; }
+  .pq-swap > div > :first-child { grid-column: 1 / -1; font-weight: 600; }
+  .pq-swap-head > :first-child { display: none; }
+}
+
+/* home card visual: the same comparison, on ink */
+.pq-card-media { background: #0f1d2e; display: flex; align-items: center; }
+.pq-mini { width: 100%; padding: clamp(1.4rem, 4vw, 2.6rem); color: #c9d6e3; display: grid; gap: 14px; }
+.pq-mini p { font-size: .9rem; color: #8ea4ba; margin-bottom: .3rem; }
+.pq-mini-row { display: grid; grid-template-columns: 7.5rem 1fr 2.6rem; align-items: center; gap: .8rem; font-size: .9rem; }
+.pq-mini-row i { display: block; height: 18px; width: calc(var(--v) / 30 * 100%); background: #6f87a0; border-radius: 0 4px 4px 0; }
+.pq-mini-row i.is-before { background: #2f4560; }
+.pq-mini-row i.is-final { background: #86a6ff; }
+.pq-mini-row b { color: #f2f6fa; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.pq-chart figcaption { margin-top: 1rem; }
