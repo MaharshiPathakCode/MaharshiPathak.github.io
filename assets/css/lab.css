@@ -112,3 +112,6 @@ body.cmdk-open { overflow: hidden; }
 .fl-more { margin-top: auto; padding-top: .6rem; font: 500 .75rem/1 "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
 .fl-card:not(a) .fl-more { color: var(--text-3); }
 @media (max-width: 900px) { .fieldlog { grid-template-columns: 1fr; } .fl-media { aspect-ratio: 16/10; } }
+
+/* contact form spam trap: hidden from people, bots fill it in */
+.hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }

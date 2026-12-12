@@ -84,7 +84,7 @@
       <div class="prose">
         <p>Out of the box, with OpenSSL 3.5, the hybrid handshake was <strong>33% slower</strong> than legacy: a median of 28.0 ms against 21.0 ms. Instead of accepting that as the price of post-quantum security, we timed each step inside the handshake and found three causes, each fixable in software.</p>
         <ul class="pq-steps">
-          <li><b>The CPU was asleep.</b> The governor idled at 312.5 MHz, and a 20 ms handshake ends before the clock ramps up. Raising only the minimum clock to 750 MHz took the hybrid median from 28.0 to 16.2 ms, the biggest single win.</li>
+          <li><b>The CPU was asleep.</b> The governor idled at 375 MHz, and a 20 ms handshake ends before the clock ramps up. Raising only the minimum clock to 750 MHz took the hybrid median from 28.0 to 16.2 ms, the biggest single win.</li>
           <li><b>The compiler ignored the chip.</b> Rebuilding OpenSSL with the RISC-V bit-manipulation extensions (Zba/Zbb) turned rotations into single instructions: SHA-3 ran 50% faster and ML-KEM up to 19% faster.</li>
           <li><b>One core did all the work.</b> The ML-DSA signature is verified on a second core while ECDSA is verified on the first, so the two checks overlap instead of queueing.</li>
         </ul>
