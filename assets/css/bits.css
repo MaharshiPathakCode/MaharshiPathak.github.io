@@ -1,0 +1,51 @@
+/*
+ * Effects adapted from React Bits (https://github.com/DavidHDev/react-bits)
+ * Copyright (c) 2026 David Haz — MIT + Commons Clause. Rewritten in vanilla JS/CSS.
+ * DotGrid · DecryptedText · SpotlightCard
+ */
+
+/* ---------- DotGrid (hero background) ---------- */
+.dotgrid {
+  position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0; transition: opacity .6s ease;
+  mask-image: radial-gradient(ellipse 85% 75% at 70% 35%, #000 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 70% 35%, #000 25%, transparent 80%);
+}
+.dotgrid.on { opacity: 1; }
+.hero.has-dotgrid::before { display: none; } /* old CSS grid stays as the no-JS fallback */
+
+/* ---------- DecryptedText (hero heading) ---------- */
+.dc { position: relative; }
+.dc.scrambling { color: transparent; }
+.dc.scrambling::after {
+  content: attr(data-g); position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+  color: var(--accent); opacity: .5;
+}
+.dc.settled { animation: dc-settle .45s cubic-bezier(.22,1,.36,1); }
+@keyframes dc-settle { from { color: var(--accent); } }
+
+/* ---------- SpotlightCard (case + chip-to-chassis cards) ---------- */
+.spot { position: relative; isolation: isolate; }
+.spot-light, .spot-edge {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity .35s ease;
+}
+.spot-light {
+  z-index: -1;
+  background: radial-gradient(circle var(--spot-size, 320px) at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--spot-color) 16%, transparent), transparent 70%);
+}
+.spot-edge {
+  z-index: 3; padding: 1px;
+  background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 50%), var(--spot-color), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.spot.lit .spot-light, .spot.lit .spot-edge { opacity: 1; }
+.case-card.spot { --spot-color: var(--accent); }
+.c2c-card.spot { --spot-color: #5eead4; --spot-size: 240px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dotgrid { transition: none; }
+}
