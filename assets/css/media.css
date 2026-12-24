@@ -187,3 +187,8 @@
 .figure.plot img { position: static; height: auto; object-fit: contain; }
 .figure.plot.narrow { max-width: 560px; }
 .prose .figure.plot::after { display: none; }
+
+/* ---------- case-study video ---------- */
+.case-video { margin: 1.5rem 0 .6rem; }
+.case-video video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: var(--radius); background: #c2c7ca; }
+.case-video figcaption { font-size: .8rem; color: var(--text-3); padding: .45rem .1rem 0; line-height: 1.4; }
