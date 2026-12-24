@@ -17,6 +17,7 @@
     { g: 'Case studies', t: 'Expert seminar at Gati Shakti Vishwavidyalaya', h: base + 'work/gsv-seminar.html', k: 'gsv sae baja talk speaker teaching vadodara' },
     { g: 'Case studies', t: 'Post-quantum security on a RISC-V board', h: base + 'work/pq-retrofit.html', k: 'pqc tls openssl hackathon semicon' },
     { g: 'Case studies', t: 'ADAS camera vs. sunlight test rig', h: base + 'work/adas-sun-rig.html', k: 'carissma matlab glare camera' },
+    { g: 'Case studies', t: 'Sun glare vs. camera segmentation', h: base + 'work/sun-glare-perception.html', k: 'kitti acdc rwth tensorflow perception flare python' },
     { g: 'Case studies', t: 'REDSHOX: 30-engineer ATV build', h: base + 'work/redshox-atv.html', k: 'motorsport chassis team principal' },
     { g: 'Case studies', t: 'ATOM: eco green vehicle', h: base + 'work/atom-egvc.html', k: 'saeindia air-3 trophy' },
     { g: 'Links', t: 'Download CV (PDF)', h: base + 'assets/Resume_MaharshiPathak.pdf', k: 'resume', dl: true },

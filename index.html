@@ -215,7 +215,7 @@
         <span class="agenda-id">R2</span>
         <h3>Validation is moving from the test track into simulation and the lab</h3>
         <p class="agenda-why">Programmes build fewer physical prototypes and need tests that are repeatable, traceable and cheaper to run than real-world drives.</p>
-        <div class="agenda-proof"><b>Evidence</b><p>A repeatable sun-glare rig for ADAS cameras at CARISSMA, driven by a MATLAB sun-trajectory model.</p><a href="work/adas-sun-rig.html">Sun-glare rig case study</a></div>
+        <div class="agenda-proof"><b>Evidence</b><p>A repeatable sun-glare rig for ADAS cameras at CARISSMA, driven by a MATLAB sun-trajectory model.</p><a href="work/adas-sun-rig.html">Sun-glare rig case study</a><p>Then the simulation side: what that glare does to camera segmentation, with every assumption written down and checked against published results.</p><a href="work/sun-glare-perception.html">Glare vs. segmentation case study</a></div>
       </li>
       <li class="agenda-row reveal">
         <span class="agenda-id">R3</span>
@@ -256,7 +256,7 @@
     <div class="section-head reveal">
       <p class="eyebrow" aria-hidden="true">04 // Case studies</p>
       <h2 id="work-h">Selected work</h2>
-      <p>Four in-depth case studies, each with the problem, my role, the approach and the result. Use the domain filter to see what's most relevant to your team.</p>
+      <p>Five in-depth case studies, each with the problem, my role, the approach and the result. Use the domain filter to see what's most relevant to your team.</p>
     </div>
 
     <div class="filters chips reveal" role="group" aria-label="Filter work by domain">
@@ -325,6 +325,25 @@
             <li>Try the simplified sun model in the case study</li>
           </ul>
           <div class="tags"><span class="tag">MATLAB</span><span class="tag">Simulink</span><span class="tag">Camera sensors</span><span class="tag">Test design</span></div>
+          <span class="case-link">Read case study <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <!-- CASE: sun glare vs segmentation -->
+      <a class="case-card reveal" href="work/sun-glare-perception.html" data-domains="automotive">
+        <div class="case-media">
+          <img src="assets/img/projects/sg-card.webp" alt="KITTI street scene with simulated low-sun glare and a diffraction starburst over the road" loading="lazy" width="1040" height="736">
+        </div>
+        <div class="case-body">
+          <div class="dtags"><span class="dtag automotive">Automotive, perception</span></div>
+          <h3>Sun glare vs. camera segmentation</h3>
+          <p>The follow-up to the rig: what glare does to the network reading the camera. Physics-based glare on KITTI, two RWTH segmentation networks, results checked against published numbers.</p>
+          <ul class="case-outcomes">
+            <li>Baseline keeps 26 % of its accuracy, augmented 62 %</li>
+            <li>Glare at a car's border: 10 % of cars still found</li>
+            <li>Reproduces RWTH's published accuracy within 0.003</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">Segmentation</span><span class="tag">Sensor simulation</span></div>
           <span class="case-link">Read case study <span class="arrow">→</span></span>
         </div>
       </a>
